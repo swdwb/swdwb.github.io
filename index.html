@@ -483,6 +483,10 @@
       background-image:var(--aronai-pattern); background-repeat:repeat-x;
       background-size:9px 100%; opacity:.95; pointer-events:none;
     }
+    /* The English coming-soon screen keeps a clean header without the Aronai strip. */
+    #english .topbar { padding-bottom: 16px; }
+    #english .topbar::after { display: none; }
+
     .welcome-lead { display:none !important; }
     .topbar {
       background: var(--wine);
@@ -558,6 +562,77 @@
     .screen.reader-direct .reader-cover-back { display:none !important; }
     .screen.reader-direct .book-only-wrap { max-width:100%; padding:22px 16px 36px; }
     .screen.reader-direct .scroll-reader { width:100%; }
+
+    .english-coming-soon-wrap {
+      min-height: min(68vh, 680px);
+      justify-content: center;
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+
+    .coming-soon-panel {
+      position: relative;
+      width: min(100%, 760px);
+      padding: clamp(42px, 8vw, 78px) 28px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid #d9c6a8;
+      border-radius: 6px;
+      box-shadow: 0 14px 38px rgba(60, 35, 25, 0.07);
+      overflow: hidden;
+    }
+
+    .coming-soon-panel::before,
+    .coming-soon-panel::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b99a70, transparent);
+    }
+
+    .coming-soon-panel::before { top: 16px; }
+    .coming-soon-panel::after { bottom: 16px; }
+
+    .coming-soon-ornament {
+      color: var(--wine);
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+
+    .coming-soon-kicker {
+      margin: 0 0 18px;
+      color: #92785e;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .coming-soon-title {
+      margin: 0;
+      color: var(--wine);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 5.4rem);
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      line-height: 1.05;
+    }
+
+    .coming-soon-rule {
+      width: 76px;
+      height: 1px;
+      margin: 25px auto;
+      background: #b99a70;
+    }
+
+    .coming-soon-message {
+      max-width: 490px;
+      margin: 0 auto;
+      color: var(--ink, #49352d);
+      font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+      line-height: 1.8;
+    }
 
     .book-only-wrap {
       max-width: 980px;
@@ -2558,34 +2633,14 @@
     <header class="topbar">
       <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales and Songs</small></div>
     </header>
-    <div class="book-only-wrap">
-      <h1 class="book-only-title anim-title">English Version</h1>
-
-      <div class="book-cover-panel anim-item" id="english-book-cover">
-        <div class="book-cover-content">
-          <div class="book-cover-kicker">A Bodo Literary Collection · 2026</div>
-          <div class="ornament">✦</div>
-          <h2 class="book-cover-title">सोदोब</h2>
-          <p class="book-cover-subtitle">A Collection of Bodo Folk Tales and Songs</p>
-          <p class="book-cover-edition">English Version</p>
-          <div class="book-cover-credit">Prepared by<br>D.El.Ed First Semester Bodo Trainees<br>DIET, Howly, Barpeta · 2026</div>
-          <button class="read-book-btn" onclick="openEbook('english')">Read Book</button>
-        </div>
+    <div class="book-only-wrap english-coming-soon-wrap">
+      <div class="coming-soon-panel anim-item">
+        <div class="coming-soon-ornament" aria-hidden="true">✦</div>
+        <p class="coming-soon-kicker">A Bodo Literary Collection · 2026</p>
+        <h1 class="coming-soon-title">COMING SOON</h1>
+        <div class="coming-soon-rule" aria-hidden="true"></div>
+        <p class="coming-soon-message">We're working hard to bring you the English version. Stay tuned!</p>
       </div>
-      <div class="scroll-reader" id="english-ebook-reader">
-        <button class="reader-cover-back" type="button" onclick="closeEbook('english')">← Book Cover</button>
-        <div class="reader-toolbar" id="english-reader-toolbar">
-          <label for="english-chapter-select">Jump to topic</label>
-          <select class="book-chapter-select" id="english-chapter-select" aria-label="Jump to English topic"
-            onchange="bookReaders.english.jumpToPage(Number(this.value))">
-            <option value="">Choose a topic…</option>
-          </select>
-          <button class="book-btn reader-fullscreen-btn" type="button" aria-label="Back to Our Work" title="Back" onclick="backToLibrary('english')">← Back</button>
-        </div>
-        <div class="scroll-pages " id="english-scroll-pages" aria-label="English edition pages"></div>
-        <button class="reader-top-button" id="english-top-button" type="button" aria-label="Back to first page" title="Back to first page" onclick="bookReaders.english.jumpToPage(0)">↑</button>
-      </div>
-
     </div>
     <p class="page-attribution">Collected and Prepared by DIET, Howly Bodo Trainees - 2026</p>
   </section>
@@ -2938,6 +2993,33 @@
       if (!target || isTransitioning) return;
       if (current && current.id === id) return;
 
+      // Use the browser's existing parent entry for in-app Back navigation.
+      // This prevents old detail pages from accumulating in mobile history.
+      const detailScreens = ['bodo', 'english', 'writers', 'team'];
+      if (
+        updateHash &&
+        current &&
+        id === 'library' &&
+        detailScreens.includes(current.id) &&
+        history.state &&
+        history.state.screen === current.id
+      ) {
+        history.back();
+        return;
+      }
+
+      if (
+        updateHash &&
+        current &&
+        id === 'welcome' &&
+        current.id === 'library' &&
+        history.state &&
+        history.state.screen === 'library'
+      ) {
+        history.back();
+        return;
+      }
+
       const isReverse = direction === 'reverse';
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2951,7 +3033,7 @@
 
         // Bodo Version opens directly in the continuous PDF-style reader.
         // The screen itself keeps the same directional transition as every other section.
-        if (id === 'bodo' || id === 'english') {
+        if (id === 'bodo') {
           target.classList.add('reader-direct');
           openEbook(id);
         } else {
@@ -3008,8 +3090,22 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const initialId = window.location.hash.replace('#', '');
-      if (initialId && initialId !== 'welcome' && document.getElementById(initialId)) {
-        showScreen(initialId, 'forward', false);
+      const rootScreen = initialId && document.getElementById(initialId) ? initialId : 'welcome';
+
+      // Mark the first page as the history root without adding another entry.
+      // After returning to Welcome, the phone's Back button exits the website.
+      try {
+        history.replaceState(
+          { screen: rootScreen, direction: 'forward' },
+          '',
+          window.location.pathname + window.location.search + window.location.hash
+        );
+      } catch (err) {
+        // Keep normal browser navigation if state replacement is unavailable.
+      }
+
+      if (rootScreen !== 'welcome') {
+        showScreen(rootScreen, 'forward', false);
       }
     });
   </script>
