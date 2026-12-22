@@ -669,6 +669,67 @@
       margin: auto;
     }
 
+    .visitor-counter-card {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 132px;
+      padding: 22px 18px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid #e3d4bd;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(60, 35, 25, 0.045);
+    }
+
+    .visitor-counter-label {
+      color: #765b49;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .visitor-counter-value {
+      min-height: 1.8em;
+      color: var(--wine);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .visitor-counter-value div {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--wine) !important;
+      font: inherit !important;
+      box-shadow: none !important;
+    }
+
+    .visitor-counter-value #gcvc-by,
+    .visitor-counter-value #gcvc-for {
+      display: none !important;
+    }
+
+    .visitor-counter-note {
+      color: #92785e;
+      font-size: .78rem;
+      letter-spacing: .035em;
+    }
+
+    .visitor-count-loading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 400;
+      color: #92785e;
+    }
+
     .option {
       background: var(--paper);
       border: 1px solid #e3d4bd;
@@ -2582,6 +2643,15 @@
           <p>Learn about this collection and the team behind the project.</p>
           <span class="arrow">↗</span>
         </button>
+
+        <div class="visitor-counter-card anim-item" aria-live="polite">
+          <span class="visitor-counter-label">Total Visitors So Far</span>
+          <div id="visitor-count-display" class="visitor-counter-value">
+            <span class="visitor-count-loading">Loading visitor count…</span>
+          </div>
+          <span class="visitor-counter-note">Thank you for visiting our collection</span>
+        </div>
+
       </div>
       <p class="page-attribution">Collected and Prepared by DIET, Howly Bodo Trainees - 2026</p>
     </div>
@@ -3124,6 +3194,36 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addCoverBackdrop);
   else addCoverBackdrop();
+})();
+</script>
+
+<script>
+(function () {
+  var display = document.getElementById('visitor-count-display');
+  if (!display) return;
+
+  var goatCounterScript = document.createElement('script');
+  goatCounterScript.src = 'https://gc.zgo.at/count.js';
+  goatCounterScript.async = true;
+  goatCounterScript.setAttribute('data-goatcounter', 'https://swdwb.goatcounter.com/count');
+
+  goatCounterScript.onload = function () {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      window.goatcounter.visit_count({
+        path: 'TOTAL',
+        append: '#visitor-count-display',
+        no_branding: true
+      });
+    } else {
+      display.textContent = 'Count unavailable';
+    }
+  };
+
+  goatCounterScript.onerror = function () {
+    display.textContent = 'Count unavailable';
+  };
+
+  document.head.appendChild(goatCounterScript);
 })();
 </script>
 
