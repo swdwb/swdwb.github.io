@@ -669,67 +669,6 @@
       margin: auto;
     }
 
-    .visitor-counter-card {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 132px;
-      padding: 22px 18px;
-      text-align: center;
-      background: var(--paper);
-      border: 1px solid #e3d4bd;
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(60, 35, 25, 0.045);
-    }
-
-    .visitor-counter-label {
-      color: #765b49;
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .visitor-counter-value {
-      min-height: 1.8em;
-      color: var(--wine);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 6vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .visitor-counter-value div {
-      margin: 0 !important;
-      padding: 0 !important;
-      border: 0 !important;
-      background: transparent !important;
-      color: var(--wine) !important;
-      font: inherit !important;
-      box-shadow: none !important;
-    }
-
-    .visitor-counter-value #gcvc-by,
-    .visitor-counter-value #gcvc-for {
-      display: none !important;
-    }
-
-    .visitor-counter-note {
-      color: #92785e;
-      font-size: .78rem;
-      letter-spacing: .035em;
-    }
-
-    .visitor-count-loading {
-      font-family: 'DM Sans', sans-serif;
-      font-size: .85rem;
-      font-weight: 400;
-      color: #92785e;
-    }
-
     .option {
       background: var(--paper);
       border: 1px solid #e3d4bd;
@@ -2583,105 +2522,9 @@
       font-size:clamp(11px,1.5vw,14px); letter-spacing:.04em;
       background:var(--paper); border-bottom:1px solid #e4d6c2;
     }
-
-
-    /* Lightweight loading overlays and the two-press exit message. */
-    .site-loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 99990;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--paper, #f7f1e7);
-      color: var(--wine, #481e28);
-      opacity: 1;
-      visibility: visible;
-      transition: opacity .28s ease, visibility .28s ease;
-    }
-    .site-loading-screen.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .page-loading-screen { z-index: 99989; }
-    .site-loading-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 6vw, 3rem);
-      font-weight: 600;
-      text-align: center;
-      letter-spacing: .025em;
-    }
-    .loading-dots {
-      display: inline-block;
-      min-width: 1.2em;
-      text-align: left;
-      animation: loadingDotPulse .85s ease-in-out infinite;
-    }
-    @keyframes loadingDotPulse {
-      0%, 100% { opacity: .45; }
-      50% { opacity: 1; }
-    }
-    .exit-thankyou {
-      position: fixed;
-      inset: 0;
-      z-index: 99995;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(25, 17, 15, .42);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .24s ease, visibility .24s ease;
-    }
-    .exit-thankyou.is-visible { opacity: 1; visibility: visible; }
-    .exit-thankyou-card {
-      width: min(100%, 420px);
-      padding: 32px 26px;
-      text-align: center;
-      background: var(--paper, #f7f1e7);
-      border: 1px solid #d9c6a8;
-      border-radius: 7px;
-      box-shadow: 0 18px 55px rgba(0,0,0,.18);
-      transform: translateY(10px);
-      transition: transform .24s ease;
-    }
-    .exit-thankyou.is-visible .exit-thankyou-card { transform: translateY(0); }
-    .exit-thankyou-ornament { color: var(--wine, #481e28); font-size: 1.4rem; margin-bottom: 10px; }
-    .exit-thankyou-title {
-      margin: 0 0 10px;
-      color: var(--wine, #481e28);
-      font: 600 clamp(1.45rem, 5vw, 1.9rem)/1.25 'Cormorant Garamond', serif;
-    }
-    .exit-thankyou-message { margin: 0; color: #765b49; font: 500 .92rem/1.6 'DM Sans', sans-serif; }
-    .screen, .screen * {
-      text-rendering: optimizeLegibility;
-    }
-    .anim-item, .anim-title, .anim-ornament {
-      animation-timing-function: cubic-bezier(.22, 1, .36, 1);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .site-loading-screen, .exit-thankyou, .exit-thankyou-card { transition: none !important; }
-      .loading-dots { animation: none !important; }
-    }
 </style>
 </head>
 <body>
-  <div id="home-loading-screen" class="site-loading-screen home-loading-screen" role="status" aria-live="polite">
-    <div class="site-loading-text"><span class="loading-base">खुलुमबाय</span><span class="loading-dots">.</span></div>
-  </div>
-  <div id="page-loading-screen" class="site-loading-screen page-loading-screen is-hidden" role="status" aria-live="polite">
-    <div class="site-loading-text"><span class="loading-base">Hang on, we're loading</span><span class="loading-dots">.</span></div>
-  </div>
-  <div id="exit-thankyou" class="exit-thankyou" role="status" aria-live="polite" aria-hidden="true">
-    <div class="exit-thankyou-card">
-      <div class="exit-thankyou-ornament" aria-hidden="true">✦</div>
-      <p class="exit-thankyou-title">Thank you for visiting our website!</p>
-      <p class="exit-thankyou-message">Press Back again to exit.</p>
-    </div>
-  </div>
 
   <!-- ========================================================================
        SCREEN 1: WELCOME HERO (#welcome)
@@ -2739,15 +2582,6 @@
           <p>Learn about this collection and the team behind the project.</p>
           <span class="arrow">↗</span>
         </button>
-
-        <div class="visitor-counter-card anim-item" aria-live="polite">
-          <span class="visitor-counter-label">Total Visitors So Far</span>
-          <div id="visitor-count-display" class="visitor-counter-value">
-            <span class="visitor-count-loading">Loading visitor count…</span>
-          </div>
-          <span class="visitor-counter-note">Thank you for visiting our collection</span>
-        </div>
-
       </div>
       <p class="page-attribution">Collected and Prepared by DIET, Howly Bodo Trainees - 2026</p>
     </div>
@@ -3152,29 +2986,6 @@
       });
     }
 
-    function startLoadingDots() {
-      const dotNodes = document.querySelectorAll('.loading-dots');
-      let dotCount = 1;
-      dotNodes.forEach(node => { node.textContent = '.'; });
-      setInterval(() => {
-        dotCount = dotCount >= 5 ? 1 : dotCount + 1;
-        dotNodes.forEach(node => { node.textContent = '.'.repeat(dotCount); });
-      }, 420);
-    }
-    startLoadingDots();
-
-    const pageLoadingOverlay = document.getElementById('page-loading-screen');
-    let pageLoadingTimer = null;
-    function showPageLoading() {
-      if (!pageLoadingOverlay) return;
-      clearTimeout(pageLoadingTimer);
-      pageLoadingTimer = setTimeout(() => pageLoadingOverlay.classList.remove('is-hidden'), 120);
-    }
-    function hidePageLoading() {
-      clearTimeout(pageLoadingTimer);
-      pageLoadingOverlay?.classList.add('is-hidden');
-    }
-
     function showScreen(id, direction = 'forward', updateHash = true) {
       const target = document.getElementById(id);
       const current = document.querySelector('.screen.active');
@@ -3209,7 +3020,6 @@
         return;
       }
 
-      showPageLoading();
       const isReverse = direction === 'reverse';
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3247,7 +3057,6 @@
           }
         }
 
-        hidePageLoading();
         setTimeout(() => {
           isTransitioning = false;
         }, prefersReducedMotion ? 10 : 360);
@@ -3271,49 +3080,9 @@
       }, 330);
     }
 
-    let exitPromptPending = false;
-    let exitPromptTimer = null;
-    const exitPrompt = document.getElementById('exit-thankyou');
-    function showExitPrompt() {
-      if (!exitPrompt) return;
-      exitPrompt.classList.add('is-visible');
-      exitPrompt.setAttribute('aria-hidden', 'false');
-      exitPromptPending = true;
-      clearTimeout(exitPromptTimer);
-      exitPromptTimer = setTimeout(() => {
-        exitPrompt.classList.remove('is-visible');
-        exitPrompt.setAttribute('aria-hidden', 'true');
-        exitPromptPending = false;
-      }, 3500);
-    }
-
     window.addEventListener('popstate', (e) => {
       const hashId = window.location.hash.replace('#', '') || 'welcome';
       const dir = e.state && e.state.direction ? e.state.direction : 'reverse';
-
-      if (hashId === 'welcome') {
-        if (exitPromptPending) {
-          // On the second Back press, step past the same-page guard entry.
-          clearTimeout(exitPromptTimer);
-          exitPrompt?.classList.remove('is-visible');
-          exitPrompt?.setAttribute('aria-hidden', 'true');
-          exitPromptPending = false;
-          history.back();
-          return;
-        }
-        const current = document.querySelector('.screen.active');
-        if (current && current.id === 'welcome') {
-          showExitPrompt();
-          // Restore a same-page guard so the next Back press can be handled separately.
-          try { history.pushState({ screen: 'welcome', direction: 'forward', homeGuard: true }, '', window.location.href); } catch (err) {}
-          return;
-        }
-        if (document.getElementById('welcome')) {
-          showScreen('welcome', 'reverse', false);
-          return;
-        }
-      }
-
       if (document.getElementById(hashId)) {
         showScreen(hashId, dir, false);
       }
@@ -3338,19 +3107,6 @@
       if (rootScreen !== 'welcome') {
         showScreen(rootScreen, 'forward', false);
       }
-      // Keep the welcome loader until the document and its assets have finished loading.
-      const homeLoader = document.getElementById('home-loading-screen');
-      if (document.readyState === 'complete') {
-        homeLoader?.classList.add('is-hidden');
-      } else {
-        window.addEventListener('load', () => homeLoader?.classList.add('is-hidden'), { once: true });
-      }
-      // A slow or stalled resource must not leave the welcome screen covered forever.
-      setTimeout(() => homeLoader?.classList.add('is-hidden'), 12000);
-      // Add one same-page history entry so the first Back at Home can show the thank-you prompt.
-      try {
-        history.pushState({ screen: 'welcome', direction: 'forward', homeGuard: true }, '', window.location.href);
-      } catch (err) {}
     });
   </script>
 
@@ -3370,36 +3126,6 @@
   else addCoverBackdrop();
 })();
 </script>
-
-<script>
-(function () {
-  // Wait until GoatCounter's async script has initialized before requesting
-  // the public site-wide counter (TOTAL).
-  var attempts = 0;
-  var timer = window.setInterval(function () {
-    attempts += 1;
-
-    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-      window.clearInterval(timer);
-      window.goatcounter.visit_count({
-        path: 'TOTAL',
-        append: '#visitor-count-display',
-        no_branding: true
-      });
-      return;
-    }
-
-    if (attempts >= 100) {
-      window.clearInterval(timer);
-      var display = document.getElementById('visitor-count-display');
-      if (display) display.textContent = 'Count temporarily unavailable';
-    }
-  }, 100);
-})();
-</script>
-
-<script data-goatcounter="https://swdwb.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
 
 </body>
 </html>
