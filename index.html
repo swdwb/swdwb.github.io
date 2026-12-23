@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#481e28">
-  <title>सोदोब — A Collection of Bodo Folk Tales, Stories and Songs</title>
-  <meta name="description" content="सोदोब — A collection of Bodo folk tales, stories and songs, prepared by D.El.Ed First Semester Bodo Trainees, DIET, Howly, Barpeta, 2026.">
+  <title>सोदोब — A Collection of Bodo Folk Tales and Songs</title>
+  <meta name="description" content="सोदोब — A collection of Bodo folk tales and songs, prepared by D.El.Ed First Semester Bodo Trainees, DIET, Howly, Barpeta, 2026.">
 
   <!-- Google Fonts: Cormorant Garamond, DM Sans, and Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2608,7 +2608,7 @@
   <section id="library" class="screen">
     <header class="topbar">
       <div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div>
-      <small>A collection of Bodo folk tales, stories and songs</small>
+      <small>A collection of Bodo folk tales and songs</small>
     </header>
     <div class="page-wrap">
       <div class="section-kicker anim-item">Explore the collection</div>
@@ -2662,7 +2662,7 @@
        ======================================================================== -->
   <section id="bodo" class="screen">
     <header class="topbar">
-      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales, Stories and Songs</small></div>
+      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales and Songs</small></div>
     </header>
     <div class="book-only-wrap">
       <h1 class="book-only-title anim-title">Bodo Version</h1>
@@ -2672,7 +2672,7 @@
           <div class="book-cover-kicker">A Bodo Literary Collection · 2026</div>
           <div class="ornament">✦</div>
           <h2 class="book-cover-title">सोदोब</h2>
-          <p class="book-cover-subtitle">A Collection of Bodo Folk Tales, Stories and Songs</p>
+          <p class="book-cover-subtitle">A Collection of Bodo Folk Tales and Songs</p>
           <p class="book-cover-edition">Bodo Version</p>
           <div class="book-cover-credit">Prepared by<br>D.El.Ed First Semester Bodo Trainees<br>DIET, Howly, Barpeta · 2026</div>
           <button class="read-book-btn" onclick="openEbook('bodo')">Read Book</button>
@@ -2701,7 +2701,7 @@
        ======================================================================== -->
   <section id="english" class="screen">
     <header class="topbar">
-      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales, Stories and Songs</small></div>
+      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales and Songs</small></div>
     </header>
     <div class="book-only-wrap english-coming-soon-wrap">
       <div class="coming-soon-panel anim-item">
@@ -2956,25 +2956,41 @@
         const target = document.getElementById(`${this.prefix}-page-${safe}`);
         if (!target || !this.container) return;
 
-        // Wait for scanned page images to load before measuring the target position.
+        // Force the selected scanned page to load. Native lazy-loading can leave
+        // an off-screen image unloaded forever, so waiting without this can stall.
         const image = target.querySelector('img.scanned-pdf-page');
-        if (image && !image.complete) {
-          await new Promise(resolve => {
-            image.addEventListener('load', resolve, { once: true });
-            image.addEventListener('error', resolve, { once: true });
-          });
-        } else if (image && typeof image.decode === 'function') {
-          try { await image.decode(); } catch (e) {}
+        if (image) {
+          image.loading = 'eager';
+          image.fetchPriority = 'high';
+          if (!image.complete) {
+            await new Promise(resolve => {
+              const finish = () => resolve();
+              image.addEventListener('load', finish, { once: true });
+              image.addEventListener('error', finish, { once: true });
+            });
+          }
+          if (typeof image.decode === 'function') {
+            try { await image.decode(); } catch (e) {}
+          }
         }
 
-        // Calculate the target position relative to the actual scroll container.
-        // offsetTop can use another offset parent and land on the wrong page.
+        // Let the browser recalculate the page's final height after image decode.
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // The scrollable element is #...-scroll-pages. Calculate the target's
+        // exact top within that element (including its current scroll position).
         const containerRect = this.container.getBoundingClientRect();
         const targetRect = target.getBoundingClientRect();
-        const top = this.container.scrollTop + targetRect.top - containerRect.top;
-        this.container.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        const top = this.container.scrollTop + targetRect.top - containerRect.top - this.container.clientTop;
+
+        // Temporarily disable CSS smooth scrolling so the selected page lands
+        // exactly at the top instead of stopping part-way through the animation.
+        const previousBehavior = this.container.style.scrollBehavior;
+        this.container.style.scrollBehavior = 'auto';
+        this.container.scrollTop = Math.max(0, top);
+        requestAnimationFrame(() => {
+          this.container.style.scrollBehavior = previousBehavior;
+        });
 
         if (this.chapterSelect) this.chapterSelect.value = String(safe);
         if (this.indicator) this.indicator.textContent = `Page ${safe + 1} of ${this.pages.length}`;
