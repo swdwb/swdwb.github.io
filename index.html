@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#481e28">
-  <title>सोदोब — A Collection of Bodo Folk Tales and Songs</title>
-  <meta name="description" content="सोदोब — A collection of Bodo folk tales and songs, prepared by D.El.Ed First Semester Bodo Trainees, DIET, Howly, Barpeta, 2026.">
+  <title>सोदोब — A Collection of Bodo Folk Tales, Stories and Songs</title>
+  <meta name="description" content="सोदोब — A collection of Bodo folk tales, stories and songs, prepared by D.El.Ed First Semester Bodo Trainees, DIET, Howly, Barpeta, 2026.">
 
   <!-- Google Fonts: Cormorant Garamond, DM Sans, and Noto Serif Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2583,6 +2583,46 @@
       border:1px solid rgba(113,91,72,.35); border-radius:20px;
       font-variant-numeric:tabular-nums;
     }
+
+    /* Desktop/tablet library layout: retain the mobile single-column card
+       design, while scaling the content width and spacing for larger screens. */
+    #library .options {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      width: min(100%, 850px) !important;
+      max-width: 850px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      gap: 18px !important;
+    }
+    #library .options > .option {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 185px;
+      box-sizing: border-box;
+      padding: clamp(24px, 3vw, 32px) clamp(22px, 3.2vw, 30px);
+    }
+    #library .options > .option:last-child {
+      grid-column: 1 / -1 !important;
+      min-height: 150px;
+    }
+    #library .options > .visitor-counter-card {
+      grid-column: 1 / -1 !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    @media (min-width: 1200px) {
+      #library .options {
+        width: min(100%, 900px) !important;
+        max-width: 900px !important;
+        gap: 20px !important;
+      }
+      #library .options > .option {
+        padding: 32px 34px;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -2608,7 +2648,7 @@
   <section id="library" class="screen">
     <header class="topbar">
       <div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div>
-      <small>A collection of Bodo folk tales and songs</small>
+      <small>A collection of Bodo folk tales, stories and songs</small>
     </header>
     <div class="page-wrap">
       <div class="section-kicker anim-item">Explore the collection</div>
@@ -2662,7 +2702,7 @@
        ======================================================================== -->
   <section id="bodo" class="screen">
     <header class="topbar">
-      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales and Songs</small></div>
+      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales, Stories and Songs</small></div>
     </header>
     <div class="book-only-wrap">
       <h1 class="book-only-title anim-title">Bodo Version</h1>
@@ -2672,7 +2712,7 @@
           <div class="book-cover-kicker">A Bodo Literary Collection · 2026</div>
           <div class="ornament">✦</div>
           <h2 class="book-cover-title">सोदोब</h2>
-          <p class="book-cover-subtitle">A Collection of Bodo Folk Tales and Songs</p>
+          <p class="book-cover-subtitle">A Collection of Bodo Folk Tales, Stories and Songs</p>
           <p class="book-cover-edition">Bodo Version</p>
           <div class="book-cover-credit">Prepared by<br>D.El.Ed First Semester Bodo Trainees<br>DIET, Howly, Barpeta · 2026</div>
           <button class="read-book-btn" onclick="openEbook('bodo')">Read Book</button>
@@ -2701,7 +2741,7 @@
        ======================================================================== -->
   <section id="english" class="screen">
     <header class="topbar">
-      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales and Songs</small></div>
+      <div class="brand-stack"><div class="brand" onclick="showScreen('welcome', 'reverse')">सोदोब</div><small>A Collection of Bodo Folk Tales, Stories and Songs</small></div>
     </header>
     <div class="book-only-wrap english-coming-soon-wrap">
       <div class="coming-soon-panel anim-item">
