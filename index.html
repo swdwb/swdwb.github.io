@@ -2674,6 +2674,52 @@
       }
     }
 
+
+    /* Remove the red Aronai header strip from the Editors/Collectors
+       and About Us pages on every screen size. */
+    #writers .topbar::before,
+    #writers .topbar::after,
+    #team .topbar::before,
+    #team .topbar::after,
+    #writers .topbar .aronai-edge,
+    #team .topbar .aronai-edge,
+    #writers .aronai-edge.horizontal,
+    #team .aronai-edge.horizontal {
+      display: none !important;
+      content: none !important;
+      background-image: none !important;
+      background: none !important;
+      border: 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
+    }
+    #writers .topbar,
+    #team .topbar {
+      padding-bottom: 16px !important;
+      border-bottom: 1px solid #dfd1bd !important;
+      box-shadow: none !important;
+    }
+
+
+    /* Remove the Aronai strip from the main Our Work/library header too. */
+    #library .topbar::before,
+    #library .topbar::after,
+    #library .topbar .aronai-edge,
+    #library .aronai-edge.horizontal {
+      display: none !important;
+      content: none !important;
+      background-image: none !important;
+      background: none !important;
+      border: 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
+    }
+    #library .topbar {
+      padding-bottom: 16px !important;
+      border-bottom: 1px solid #dfd1bd !important;
+      box-shadow: none !important;
+    }
+
 </style>
 </head>
 <body>
