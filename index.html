@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#481e28">
+  <meta name="theme-color" content="#f7f0e4">
   <title>सोदोब — A Collection of Bodo Folk Tales, Stories and Songs</title>
   <meta name="description" content="सोदोब — A collection of Bodo folk tales, stories and songs, prepared by D.El.Ed First Semester Bodo Trainees, DIET, Howly, Barpeta, 2026.">
 
@@ -2623,6 +2623,57 @@
       }
     }
 
+
+    /* Unified warm-cream palette across desktop, tablet and mobile.
+       Removes the dark maroon desktop header and the Aronai header strip. */
+    :root {
+      --wine: #765b49;
+      --wine-deep: #f1e8d9;
+      --wine-accent: #92785e;
+    }
+    .topbar {
+      background: #f7f0e4 !important;
+      color: #765b49 !important;
+      border-bottom: 1px solid #dfd1bd !important;
+      box-shadow: none !important;
+    }
+    .topbar::after {
+      display: none !important;
+      content: none !important;
+    }
+    .topbar .brand,
+    .topbar .brand:hover {
+      color: #765b49 !important;
+    }
+    .topbar small {
+      color: #76675f !important;
+    }
+    #english .topbar {
+      padding-bottom: 16px;
+    }
+    #english .english-coming-soon-wrap .back-wrap {
+      margin-top: 24px;
+      margin-bottom: 4px;
+    }
+    #english .english-coming-soon-wrap .back {
+      color: #765b49;
+      border-color: #b99b70;
+      background: transparent;
+    }
+    #english .english-coming-soon-wrap .back:hover {
+      background: #765b49;
+      border-color: #765b49;
+      color: #fffaf1;
+    }
+    @media (min-width: 651px) {
+      .topbar {
+        padding: 20px clamp(24px, 4vw, 56px) !important;
+      }
+      #english .topbar {
+        padding-bottom: 20px !important;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -2751,6 +2802,9 @@
         <div class="coming-soon-rule" aria-hidden="true"></div>
         <p class="coming-soon-message">We're working hard to bring you the English version. Stay tuned!</p>
       </div>
+      <p class="back-wrap anim-item">
+        <button class="back" type="button" onclick="showScreen('library', 'reverse')">← Back to sections</button>
+      </p>
     </div>
     <p class="page-attribution">Collected and Prepared by DIET, Howly Bodo Trainees - 2026</p>
   </section>
